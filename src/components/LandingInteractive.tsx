@@ -27,7 +27,7 @@ type ModalType = "privacy" | "terms" | "refund" | null;
 const FAQS = [
   {
     q: "I pay salaries on time and treat my staff like family. Do I still need this?",
-    a: "Yes. Research across Nigerian businesses shows salary is rarely the root cause of leakage. Missing controls and the owner's absence are. Replacing personal trust with clear systems protects both your capital and your relationship with honest staff.",
+    a: "Yes. Good pay does not stop money from leaking. Missing systems do. When there is no system, even good staff get careless. A clear system protects your money and your relationship with your honest staff.",
   },
   {
     q: "My business runs mostly on cash and paper books today. Will this work?",
@@ -35,15 +35,15 @@ const FAQS = [
   },
   {
     q: "Won't strict monitoring make good staff feel distrusted and quit?",
-    a: "Pure surveillance breeds resentment, so OwnerSight is built to make honest staff shine. Individual logins, clean shift handovers, and performance recognition ensure your reliable workers get clear credit instead of being lumped into suspicion.",
+    a: "No. The system is built to make honest staff look good. Each person's work is recorded under their own name, so your reliable workers get credit instead of everyone being suspected together.",
   },
   {
-    q: "How does this help with the 2026 Nigeria tax reforms and bank loans?",
-    a: "Under the 2026 Tax Act, small companies under ₦100m turnover qualify for key exemptions only when records support the claim. OwnerSight organizes daily numbers, tracks turnover thresholds, and exports clean statements for your accountant or lender.",
+    q: "My staff call me for every small decision. Can this fix that?",
+    a: "Yes. During the audit we map who is responsible for what. Then we set up simple rules and daily check-ins, so staff know what to do without calling you, and you can see what each person did from your phone.",
   },
   {
-    q: "Why is there a ₦29,999 fee and a 6-business limit in December?",
-    a: "Our team conducts every audit hands-on across your records and sector risks, so December intake is capped at 6 businesses. The ₦29,999 fee is 100% credited toward setup if you proceed, and covered by our Conditional Audit Refund Policy.",
+    q: "Why is there a ₦29,999 fee, and why only a few businesses at a time?",
+    a: "Our team does every audit by hand, studying your records and how your business runs, so we can only take a few businesses each week. The ₦29,999 fee is 100% credited toward setup if you continue with us, and it is covered by our Conditional Audit Refund Policy.",
   },
 ];
 
@@ -61,18 +61,17 @@ export default function LandingInteractive({
 
   const youtubeId = process.env.NEXT_PUBLIC_YOUTUBE_VIDEO_ID || "";
   const displayPhone =
-    process.env.NEXT_PUBLIC_DISPLAY_PHONE || "+234 800 000 0000";
+    process.env.NEXT_PUBLIC_DISPLAY_PHONE || "";
   const businessAddress =
-    process.env.NEXT_PUBLIC_BUSINESS_ADDRESS ||
-    "14 Admiralty Way, Lekki Phase 1, Lagos, Nigeria";
+    process.env.NEXT_PUBLIC_BUSINESS_ADDRESS || "Nigeria";
 
   return (
     <>
       <div className="urgency-strip">
         <span className="dot" />
         <span>
-          <strong>{cohortLabel}:</strong> Hands-on leakage audits are open for
-          up to {spotsRemaining} businesses until {cutoffText}.
+          <strong>Limited slots:</strong> We&apos;re only taking a few
+          businesses this week to get them ready for 2027.
         </span>
       </div>
 
@@ -112,23 +111,23 @@ export default function LandingInteractive({
                 <span className="avatar-circle c4">
                   <User size={13} />
                 </span>
-                <span className="avatar-circle badge-blue">95+</span>
+                <span className="avatar-circle badge-blue">
+                  <Check size={13} />
+                </span>
               </div>
-              <span className="nav-trust-text">Trusted by 95+ businesses</span>
+              <span className="nav-trust-text">Hands-on audits by Richard Eze &amp; team</span>
             </div>
           </nav>
         </div>
 
         <section className="hero">
           <h1>
-            Trust is not a control system. See your business in numbers before
-            money slips away.
+            Stop being the system in your own business.
           </h1>
           <p className="hero-sub">
-            An independent oversight layer for owners who run multiple
-            businesses, work a 9 to 5, or live abroad. Spot payment diversions,
-            track real branch margins, and verify stock without standing behind
-            the counter.
+            For business owners making ₦5 million or more a month. See and
+            manage your sales, stock, expenses and staff from your phone, with
+            one simple report on WhatsApp every evening.
           </p>
 
           <div className="hero-grid">
@@ -144,59 +143,54 @@ export default function LandingInteractive({
                 ) : (
                   <div className="vsl-placeholder-content">
                     <span className="vsl-badge-pill">
-                      <Video size={14} /> 60-Second System Walkthrough
+                      <Video size={14} /> 3-Minute Video
                     </span>
-                    <h3>See How Daily Oversight &amp; Stock Controls Work</h3>
-                    <p>
-                      Set NEXT_PUBLIC_YOUTUBE_VIDEO_ID in .env.local to embed
-                      your live video.
-                    </p>
+                    <h3>Watch How Owners Run Their Business Without Being There</h3>
+                    <p>Video loading soon.</p>
                   </div>
                 )}
               </div>
 
               <div className="dark-promo-banner">
                 <div className="shield-mini">
-                  DEC
+                  THIS
                   <br />
-                  COHORT
-                  <br />6 MAX
+                  WEEK
+                  <br />
+                  FEW SLOTS
                 </div>
                 <div>
                   <span className="promo-tag">
-                    December Leakage Audit: Limited Intake
+                    Leakage Audit: Limited Slots
                   </span>
                   <h3>
-                    Limited To {spotsRemaining} Businesses For Our December
-                    Cohort
+                    Only A Few Businesses This Week, To Get Them Ready For 2027
                   </h3>
                   <p>
                     Audit fee (₦29,999) is 100% credited toward setup if you
-                    choose to move forward.
+                    continue with us.
                   </p>
                 </div>
               </div>
 
               <div className="proof-card">
                 <div className="proof-stat-box">
-                  <span>55%</span>
-                  <small>ACFE 2026</small>
+                  <span>10s</span>
+                  <small>Voice note</small>
                 </div>
                 <div>
                   <div className="proof-meta">
                     <span className="proof-label">
-                      Evidence From ACFE Occupational Fraud 2026
+                      Don&apos;t Just Take Our Word For It
                     </span>
                     <span className="verified-chip">
-                      <BookOpen size={13} /> 2026 Global Study
+                      <BookOpen size={13} /> Someone We&apos;ve Worked With
                     </span>
                   </div>
                   <p>
-                    Lack of controls and missing management review account for
-                    roughly 70% of internal losses. Management review cuts median
-                    losses by 55%, proactive monitoring by 53%, and surprise
-                    counts by 50%. Catching gaps within 6 months avoids years of
-                    compounding losses.
+                    Hear what someone we&apos;ve worked with said about working
+                    with Richard and the team. Press play on the video above to
+                    hear the voice note.
                   </p>
                 </div>
               </div>
@@ -208,21 +202,20 @@ export default function LandingInteractive({
 
         <section className="industry-strip">
           <p>
-            Built Specifically For Owners Who Cannot Stand At Every Counter
-            Every Day
+            Built For Owners Who Are Tired Of Standing At The Counter Every Day
           </p>
           <div className="industry-pills">
             <span className="ind-pill">
-              <Building2 size={15} /> Multi-Business Owners (2 to 5 Outlets)
+              <Building2 size={15} /> Shop &amp; Business Owners Doing ₦5M+ Monthly
             </span>
             <span className="ind-pill">
-              <Globe size={15} /> Diaspora &amp; Absentee Investors
+              <Globe size={15} /> Owners With 2 Or More Branches
             </span>
             <span className="ind-pill">
-              <Briefcase size={15} /> 9 to 5 Professionals With A Side Business
+              <Briefcase size={15} /> Owners With A Job, Or Living Abroad
             </span>
             <span className="ind-pill">
-              <Users size={15} /> Growing SME Founders (10 to 50 Staff)
+              <Users size={15} /> Businesses With 5 Or More Staff
             </span>
           </div>
         </section>
@@ -231,97 +224,96 @@ export default function LandingInteractive({
           <div className="section-header">
             <h2>
               <span className="red-word">
-                Storefront apps, CCTV, and monthly accountants
+                When you&apos;re not there,
               </span>{" "}
-              leave dangerous blind spots
+              your business runs on trust
             </h2>
             <p>
-              Tools built for selling help staff take orders, not verify what
-              actually hit your bank. OwnerSight is not another storefront POS.
-              It is the independent oversight layer sitting above your
-              operations.
+              Sales suddenly get &quot;slow.&quot; Stock goes missing. Customers
+              say they paid, but the money isn&apos;t in the account. Your staff
+              call you for every small decision, and you find out about problems
+              weeks later. You&apos;re not a bad manager. Your business just has
+              no system, so you&apos;ve become the system.
             </p>
           </div>
 
           <div className="compare-grid">
             <div className="compare-box">
-              <h3>Workarounds Owners Already Pay For</h3>
+              <h3>What Most Owners Try Today</h3>
               <ul className="compare-list">
                 <li>
                   <span className="icon-x">
                     <X size={12} strokeWidth={3} />
                   </span>{" "}
-                  Storefront and POS apps focus on checkout, not independent
-                  bank reconciliation
+                  POS apps record sales, but don&apos;t check that the money
+                  reached your account
                 </li>
                 <li>
                   <span className="icon-x">
                     <X size={12} strokeWidth={3} />
                   </span>{" "}
-                  CCTV cameras only show video clips after stock or cash has
-                  already left
+                  CCTV only shows you what happened after the money or stock is
+                  gone
                 </li>
                 <li>
                   <span className="icon-x">
                     <X size={12} strokeWidth={3} />
                   </span>{" "}
-                  Monthly visiting accountants review last month&apos;s errors
-                  weeks too late
+                  Accountants check last month&apos;s books, weeks too late
                 </li>
                 <li>
                   <span className="icon-x">
                     <X size={12} strokeWidth={3} />
                   </span>{" "}
-                  Asking relatives to spy on staff creates tension, bias, and
-                  partial reports
+                  Asking relatives to watch your staff causes tension and half
+                  stories
                 </li>
                 <li>
                   <span className="icon-x">
                     <X size={12} strokeWidth={3} />
                   </span>{" "}
-                  WhatsApp groups filled with daily sales-book photos still
-                  require manual adding
+                  Sales-book photos in WhatsApp groups still leave you doing the
+                  maths
                 </li>
               </ul>
             </div>
 
             <div className="compare-box good">
-              <h3>The OwnerSight Oversight Layer</h3>
+              <h3>What You Get With OwnerSight</h3>
               <ul className="compare-list">
                 <li>
                   <span className="icon-check">
                     <Check size={12} strokeWidth={3} />
                   </span>{" "}
-                  Sits above operations across 2 to 5 businesses in different
-                  sectors on one system
+                  One system for your whole business, or all your branches
                 </li>
                 <li>
                   <span className="icon-check">
                     <Check size={12} strokeWidth={3} />
                   </span>{" "}
-                  Reconciles recorded sales against official bank and POS
-                  inflows every day
+                  We check every sale against what actually entered your account,
+                  every day
                 </li>
                 <li>
                   <span className="icon-check">
                     <Check size={12} strokeWidth={3} />
                   </span>{" "}
-                  Flags anomalies by individual staff member and shift before
-                  losses compound
+                  We tell you when something doesn&apos;t add up, and which staff
+                  or shift it came from
                 </li>
                 <li>
                   <span className="icon-check">
                     <Check size={12} strokeWidth={3} />
                   </span>{" "}
-                  Triggers surprise photo stock counts and gives honest staff
-                  fair credit
+                  Surprise stock counts with photo proof, and fair credit for honest
+                  staff
                 </li>
                 <li>
                   <span className="icon-check">
                     <Check size={12} strokeWidth={3} />
                   </span>{" "}
-                  Delivers one clear 5-minute brief per business without
-                  interrupting your day
+                  One simple WhatsApp report every evening, so you can see and
+                  manage everything without being there
                 </li>
               </ul>
             </div>
@@ -331,23 +323,21 @@ export default function LandingInteractive({
         <section className="section-card">
           <div className="section-header">
             <h2>
-              Three hidden gaps quietly{" "}
+              Three places{" "}
               <span className="blue-mark">
-                eating into Nigerian business margins
+                money quietly leaves your business
               </span>
             </h2>
             <p>
-              Research across Nigerian SMEs shows the real damage happens when
-              missing records, payment diversions, and unmonitored costs go
-              unnoticed for months.
+              It&apos;s rarely one big theft. It&apos;s small leaks every day
+              that nobody notices for months.
             </p>
           </div>
 
           <div className="bento-3">
             <div className="bento-card">
               <h3>
-                Stop &quot;POS is down&quot; diversions &amp; look-alike account
-                tricks
+                &quot;POS is down, pay into this account&quot;
               </h3>
               <div className="bento-ui">
                 <div className="ui-row">
@@ -370,7 +360,7 @@ export default function LandingInteractive({
             </div>
 
             <div className="bento-card">
-              <h3>See real branch margins instead of guessing in your head</h3>
+              <h3>Sales are up, but profit keeps shrinking</h3>
               <div className="bento-ui">
                 <div className="ui-row">
                   <span>Branch B Sales vs Costs</span>
@@ -392,12 +382,12 @@ export default function LandingInteractive({
 
             <div className="bento-card">
               <h3>
-                Keep clean records to protect 2026 small-company exemptions
+                Your staff need you for every small decision
               </h3>
               <div className="bento-ui">
                 <div className="ui-row">
-                  <span>2026 Turnover Limit</span>
-                  <span className="badge-ok">₦100m Tracked</span>
+                  <span>Staff Check-Ins Today</span>
+                  <span className="badge-ok">All Logged</span>
                 </div>
                 <div
                   style={{
@@ -407,8 +397,9 @@ export default function LandingInteractive({
                     lineHeight: 1.4,
                   }}
                 >
-                  Under the 2026 Tax Act, clean records support small-company
-                  status, avoid presumptive tax, and unlock lender statements.
+                  Someone comes late, someone covers for them, and you find out
+                  weeks later. We set clear rules and daily check-ins so work
+                  continues without you.
                 </div>
               </div>
             </div>
@@ -417,7 +408,7 @@ export default function LandingInteractive({
           <div className="centered-cta-wrap">
             <a href="#audit-form-card" className="cta-btn">
               <span className="cta-btn-main">
-                Diagnose Your Gaps &amp; Book Audit (₦29,999)
+                Book My Audit
               </span>
             </a>
             <p className="cta-footnote">
@@ -425,7 +416,7 @@ export default function LandingInteractive({
               Service.
             </p>
             <div className="cta-scarcity">
-              December Cohort Limited To {spotsRemaining} Businesses
+              Only A Few Businesses This Week • ₦29,999
             </div>
           </div>
         </section>
@@ -433,68 +424,66 @@ export default function LandingInteractive({
         <section className="section-card">
           <div className="section-header">
             <h2>
-              Built for real Nigerian operations, even on cash and paper books
+              How it works, even if you still use cash and paper books
             </h2>
             <p>
-              You do not need clean software before starting. We capture data
-              the simplest way, install proven controls, and keep your honest
-              staff proud.
+              You don&apos;t need any software to start. We work with how your
+              business already runs.
             </p>
           </div>
 
           <div className="steps-grid">
             <div className="step-card glow-1">
-              <span className="step-tag">Step #1: Capture</span>
-              <h3>Simple Daily Data Capture</h3>
+              <span className="step-tag">Step #1: We Study</span>
+              <h3>We Learn Your Business</h3>
               <p>
-                Works even if your team tracks sales on paper today. Capture
-                numbers via WhatsApp entries, daily sales-book photos, and
-                official bank or POS feeds.
+                We ask detailed questions about how money, stock and staff move
+                in your business, until we understand it better than anyone. Then
+                we show you every gap we find.
               </p>
             </div>
             <div className="step-card glow-2">
-              <span className="step-tag">Step #2: Control</span>
-              <h3>Proven Loss-Cutting Stack</h3>
+              <span className="step-tag">Step #2: We Set Up</span>
+              <h3>We Build Your System</h3>
               <p>
-                We set up daily reconciliation, app-triggered surprise stock
-                counts with photo proof, procurement price checks, and an
+                Simple daily recording through WhatsApp, sales-book photos or your
+                POS, plus sales-to-bank checks, surprise stock counts and an
                 anonymous tip line.
               </p>
             </div>
             <div className="step-card glow-3">
-              <span className="step-tag">Step #3: Fairness</span>
-              <h3>Make Honest Staff Shine</h3>
+              <span className="step-tag">Step #3: You See</span>
+              <h3>Your Evening Report</h3>
               <p>
-                Pure surveillance drives good workers away. Individual logins,
-                clean shift handovers, and performance recognition protect your
-                best people.
+                Every evening on WhatsApp: what was sold, what was spent, what
+                stock is left, what each staff member did, and what doesn&apos;t
+                add up.
               </p>
             </div>
           </div>
 
           <div className="listen-box">
-            <h3>Why prevention beats chasing recovery after the fact:</h3>
+            <h3>Why fix it now instead of later:</h3>
             <div className="listen-pills">
               <div className="listen-pill">
                 <span className="listen-pill-icon">
                   <ShieldAlert size={14} />
                 </span>
-                Recovery through slow courts and legal disputes costs far more
-                than catching gaps within weeks
+                Getting lost money back is hard. Stopping the leak early is
+                much cheaper
               </div>
               <div className="listen-pill">
                 <span className="listen-pill-icon">
                   <Layers size={14} />
                 </span>
-                Documented SOPs and role permissions break founder dependency so
-                the business can outlive you
+                Clear rules for every role, so your business can run without you
+                every day
               </div>
               <div className="listen-pill">
                 <span className="listen-pill-icon">
                   <Plane size={14} />
                 </span>
-                Run every business you own on one consistent oversight system,
-                whether in Nigeria or abroad
+                Travel, rest or open another branch, and still know your numbers
               </div>
             </div>
           </div>
@@ -502,10 +491,10 @@ export default function LandingInteractive({
 
         <section className="section-card">
           <div className="section-header">
-            <h2>Manual trust and memory vs. structured daily oversight</h2>
+            <h2>A normal day: running on trust vs. running on a system</h2>
             <p>
-              How OwnerSight catches payment diversion, hidden side-stock, and
-              procurement markups across a normal business day.
+              The same business, the same staff. The difference is whether
+              anyone is checking.
             </p>
           </div>
 
@@ -520,29 +509,27 @@ export default function LandingInteractive({
               <div className="day-item">
                 <span className="day-time">Opening</span>
                 <span>
-                  Meter, pump, or opening stock counts written on paper with no
-                  photo proof.
+                  Opening stock written on paper, with no proof.
                 </span>
               </div>
               <div className="day-item">
                 <span className="day-time">Midday</span>
                 <span>
-                  Staff claim &quot;POS is down&quot; to divert transfers, or
-                  supplier invoices jump silently.
+                  &quot;POS is down&quot; and customers pay into another
+                  account. Supplier prices go up quietly.
                 </span>
               </div>
               <div className="day-item">
                 <span className="day-time">Afternoon</span>
                 <span>
-                  Side stock or private jobs run using your diesel, generator,
-                  and premises.
+                  Side business running with your stock, fuel and shop.
                 </span>
               </div>
               <div className="day-item">
                 <span className="day-time">Closing</span>
                 <span>
-                  Cash sales go unbanked and 5 check-in calls still leave
-                  margins unclear.
+                  Cash doesn&apos;t reach the bank, and after 5 phone calls you
+                  still don&apos;t know how the day went.
                 </span>
               </div>
             </div>
@@ -557,29 +544,28 @@ export default function LandingInteractive({
               <div className="day-item">
                 <span className="day-time">Opening</span>
                 <span>
-                  Photo-verified opening readings and stock handovers tied to
-                  individual logins.
+                  Opening stock counted with photo proof, under each staff
+                  member&apos;s name.
                 </span>
               </div>
               <div className="day-item">
                 <span className="day-time">Midday</span>
                 <span>
-                  Customer receipts print &quot;Pay only to official
-                  account&quot;; branch price spikes trigger alerts.
+                  Customers only pay into your official account. You&apos;re
+                  alerted when supplier prices jump.
                 </span>
               </div>
               <div className="day-item">
                 <span className="day-time">Afternoon</span>
                 <span>
-                  Random surprise counts with photo evidence and diesel-to-sales
-                  checks flag gaps.
+                  Surprise stock counts with photo proof catch gaps the same day.
                 </span>
               </div>
               <div className="day-item">
                 <span className="day-time">Closing</span>
                 <span>
-                  Expected bank lodgements reconcile cleanly into one 5-minute
-                  brief per business.
+                  Sales match what entered the bank, and you get one simple
+                  WhatsApp report.
                 </span>
               </div>
             </div>
@@ -589,44 +575,44 @@ export default function LandingInteractive({
         <section className="dark-band">
           <div className="section-header">
             <h2>
-              First protect your margins. Then build a business that outlives
-              you.
+              First, stop the leaks. Then, grow.
             </h2>
             <p>
-              Start with Protect to stop diversions, pilferage, and blind spots.
-              Add Grow to track branch margins, tax thresholds, SOPs, and repeat
-              customer sales.
+              Protect stops money and stock from leaking. Grow brings back
+              customers and helps you make more from the business you already
+              have.
             </p>
           </div>
 
           <div className="tiers-grid">
             <div className="tier-card">
               <span className="tier-badge">Tier 1: Protect (Control Layer)</span>
-              <h3>Close Leaks &amp; Verify Every Naira</h3>
+              <h3>Stop The Leaks</h3>
               <p>
-                Evidence-backed controls across retail, stations, hospitality,
-                farms, and logistics.
+                For shops, supermarkets, filling stations, hotels, restaurants,
+                pharmacies, farms and logistics.
               </p>
               <ul className="tier-list">
                 <li>
-                  <Check size={16} strokeWidth={2.8} /> Official bank and POS
-                  whitelisting with daily auto-reconciliation
+                  <Check size={16} strokeWidth={2.8} /> Every sale checked against
+                  what entered your official account
                 </li>
                 <li>
-                  <Check size={16} strokeWidth={2.8} /> App-triggered surprise
-                  stock counts with photo evidence
+                  <Check size={16} strokeWidth={2.8} /> Surprise stock counts
+                  with photo proof
                 </li>
                 <li>
-                  <Check size={16} strokeWidth={2.8} /> Anomaly alerts on voids,
-                  discounts, and frequent &quot;POS down&quot; logs
+                  <Check size={16} strokeWidth={2.8} /> Alerts for unapproved
+                  discounts, cancelled sales and too many &quot;POS down&quot;
+                  claims
                 </li>
                 <li>
-                  <Check size={16} strokeWidth={2.8} /> Procurement approvals,
-                  branch price benchmarking, and GPS delivery photos
+                  <Check size={16} strokeWidth={2.8} /> Daily staff check-ins and
+                  clear rules for every role
                 </li>
                 <li>
                   <Check size={16} strokeWidth={2.8} /> Anonymous tip line for
-                  staff and customers (tips detect 43% of fraud)
+                  staff and customers
                 </li>
               </ul>
             </div>
@@ -635,31 +621,31 @@ export default function LandingInteractive({
               <span className="tier-badge">
                 Tier 2: Grow (Margins &amp; Continuity)
               </span>
-              <h3>Scale Profit, Compliance &amp; Retention</h3>
+              <h3>Bring Customers Back</h3>
               <p>
-                Turn clean daily operations into higher profit, tax readiness,
-                and repeat buyers.
+                Turn the customers you already have into repeat sales.
               </p>
               <ul className="tier-list">
                 <li>
-                  <Check size={16} strokeWidth={2.8} /> Margin tracking per
-                  branch and per product so rising costs never hide
+                  <Check size={16} strokeWidth={2.8} /> Profit tracking per branch
+                  and per product
                 </li>
                 <li>
-                  <Check size={16} strokeWidth={2.8} /> 2026 tax-ready records,
-                  ₦100m turnover alerts, and lender statements
+                  <Check size={16} strokeWidth={2.8} /> Follow-ups for people who
+                  asked for a price but didn&apos;t buy
                 </li>
                 <li>
-                  <Check size={16} strokeWidth={2.8} /> SOP library, separated
-                  duties, and staff recognition scores
+                  <Check size={16} strokeWidth={2.8} /> Clean records for your
+                  accountant or bank
                 </li>
                 <li>
-                  <Check size={16} strokeWidth={2.8} /> Consent-based WhatsApp
-                  customer capture, 30-day win-backs, and follow-ups
+                  <Check size={16} strokeWidth={2.8} /> Save every customer&apos;s
+                  number (with their permission) and win back those who
+                  haven&apos;t bought in 30 days
                 </li>
                 <li>
-                  <Check size={16} strokeWidth={2.8} /> Sector templates for
-                  filling stations, hotels, restaurants, farms, and fleets
+                  <Check size={16} strokeWidth={2.8} /> Festive and birthday
+                  messages planned ahead
                 </li>
               </ul>
             </div>
@@ -668,10 +654,10 @@ export default function LandingInteractive({
 
         <section className="section-card">
           <div className="section-header">
-            <h2>What is included in your December Leakage Audit</h2>
+            <h2>What you get in your Leakage Audit</h2>
             <p>
-              One focused operational audit built around Nigerian business
-              realities, with 100% of your fee credited toward setup.
+              One focused audit of how your business really runs, with 100% of
+              your fee credited toward setup.
             </p>
           </div>
 
@@ -686,7 +672,7 @@ export default function LandingInteractive({
                   Policy
                 </div>
                 <div className="stack-doc center">
-                  <ScanSearch size={22} /> DECEMBER
+                  <ScanSearch size={22} /> YOUR
                   <br />
                   LEAKAGE
                   <br />
@@ -711,22 +697,20 @@ export default function LandingInteractive({
                   <span className="icon-check">
                     <Check size={12} strokeWidth={3} />
                   </span>{" "}
-                  Inspection of payment channels, POS logs, cash banking, and
-                  stock flow
+                  A full check of how money comes in, where it goes, and how stock
+                  moves
                 </li>
                 <li>
                   <span className="icon-check">
                     <Check size={12} strokeWidth={3} />
                   </span>{" "}
-                  Sector-specific loophole report covering supplier, shift, and
-                  margin risks
+                  A report showing every gap we find, in plain language
                 </li>
                 <li>
                   <span className="icon-check">
                     <Check size={12} strokeWidth={3} />
                   </span>{" "}
-                  Custom Protect &amp; Grow roadmap across all branches or
-                  businesses
+                  A clear plan to stop the leaks and grow, for every branch
                 </li>
                 <li>
                   <span className="icon-check">
@@ -743,7 +727,7 @@ export default function LandingInteractive({
               </ul>
               <a href="#audit-form-card" className="cta-btn">
                 <span className="cta-btn-main">
-                  Diagnose Gaps &amp; Book Audit (₦29,999)
+                  Book My Audit (₦29,999)
                 </span>
                 <span className="cta-btn-sub">
                   Credited 100% Toward Setup If You Proceed
@@ -792,25 +776,24 @@ export default function LandingInteractive({
         <section className="section-card" style={{ textAlign: "center" }}>
           <div className="section-header" style={{ marginBottom: 24 }}>
             <h2>
-              Start the new year seeing every business in clear numbers, without
-              standing at the counter every day.
+              Get your time back. Get your money back.
             </h2>
             <p>
-              Put proven oversight controls, branch margin tracking, and
-              tax-ready records in place this December.
+              Stop being the system. Let us build one for you, and start 2027
+              knowing your numbers every day.
             </p>
           </div>
           <div className="centered-cta-wrap">
             <a href="#audit-form-card" className="cta-btn">
               <span className="cta-btn-main">
-                Diagnose My Business &amp; Book Audit (₦29,999)
+                Book My Audit
               </span>
               <span className="cta-btn-sub">
-                Up to {spotsRemaining} Businesses • ₦29,999 Credited To Setup
+                ₦29,999 • 100% Credited To Setup
               </span>
             </a>
             <div className="cta-scarcity">
-              {cohortLabel} Open Until {cutoffText}
+              Only A Few Businesses This Week
             </div>
           </div>
         </section>
@@ -820,14 +803,19 @@ export default function LandingInteractive({
           <br />
           <span>{businessAddress}</span>
           <br />
-          Phone:{" "}
-          <a
-            href={`tel:${displayPhone.replace(/\s+/g, "")}`}
-            style={{ textDecoration: "underline" }}
-          >
-            {displayPhone}
-          </a>{" "}
-          • Email:{" "}
+          {displayPhone && (
+            <>
+              Phone:{" "}
+              <a
+                href={`tel:${displayPhone.replace(/\s+/g, "")}`}
+                style={{ textDecoration: "underline" }}
+              >
+                {displayPhone}
+              </a>{" "}
+              •{" "}
+            </>
+          )}
+          Email:{" "}
           <a
             href="mailto:hello@ownersight.ng"
             style={{ textDecoration: "underline" }}
@@ -846,13 +834,13 @@ export default function LandingInteractive({
             </button>
           </div>
           <p className="footer-disclaimer">
-            Pricing Currency: Nigerian Naira (NGN). Research citations (ACFE
-            Occupational Fraud 2026 and Moniepoint Informal Economy Report 2025)
-            reflect third-party studies and are not guarantees of specific
-            financial savings or profit outcomes. OwnerSight provides operational
+            Pricing Currency: Nigerian Naira (NGN). Research citations
+            (Moniepoint Informal Economy Report 2025) reflect third-party studies.
+            Results vary by business, and we do not guarantee specific savings or
+            profit. OwnerSight provides operational
             record-keeping and oversight workflows, not formal legal, audit, or
-            tax advisory services; consult a licensed accountant regarding the
-            2026 Nigeria Tax Act. This site is not affiliated with Meta
+            tax advisory services; consult a licensed accountant for tax
+            matters. This site is not affiliated with Meta
             Platforms, Inc., TikTok, or WhatsApp LLC.
           </p>
         </footer>
@@ -888,7 +876,7 @@ export default function LandingInteractive({
                 <>
                   <p>
                     <strong>OwnerSight</strong> (operated by Richard Eze and
-                    team, Lagos, Nigeria) respects your privacy. This policy
+                    team, Nigeria) respects your privacy. This policy
                     explains how we handle information you submit on this page.
                   </p>
                   <p>
@@ -924,7 +912,7 @@ export default function LandingInteractive({
                     information needed for assessment.
                   </p>
                   <p>
-                    <strong>Scope:</strong> The December Leakage Audit covers an
+                    <strong>Scope:</strong> The Leakage Audit covers an
                     operational review of cash, transfer and POS reconciliation,
                     discount controls, and inventory workflows, delivered with a
                     written findings breakdown and sector control roadmap.
