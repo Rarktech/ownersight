@@ -24,6 +24,17 @@ import AuditFunnel from "./AuditFunnel";
 
 type ModalType = "privacy" | "terms" | "refund" | null;
 
+// Audio testimonials: put each voice note in public/testimonials/
+// and add one entry per file. Only use real people describing what
+// actually happened when working with you.
+const AUDIO_TESTIMONIALS: { src: string; name: string; context: string }[] = [
+  {
+    src: "/testimonials/voice-note-1.mp3",
+    name: "Someone we've worked with",
+    context: "WhatsApp voice note",
+  },
+];
+
 const FAQS = [
   {
     q: "I pay salaries on time and treat my staff like family. Do I still need this?",
@@ -421,6 +432,44 @@ export default function LandingInteractive({
             </div>
           </div>
         </section>
+
+        {AUDIO_TESTIMONIALS.length > 0 && (
+          <section className="section-card">
+            <div className="section-header">
+              <h2>
+                Don&apos;t just take our word for it.{" "}
+                <span className="blue-mark">Hear it from them.</span>
+              </h2>
+              <p>
+                Real WhatsApp voice notes from people who have worked with
+                Richard and the team. Press play.
+              </p>
+            </div>
+            <div className="bento-3">
+              {AUDIO_TESTIMONIALS.map((t) => (
+                <div className="bento-card" key={t.src}>
+                  <h3>{t.name}</h3>
+                  <div className="bento-ui">
+                    <div className="ui-row">
+                      <span>{t.context}</span>
+                      <span className="badge-ok">
+                        <Check size={11} /> Real client voice
+                      </span>
+                    </div>
+                    <audio
+                      controls
+                      preload="none"
+                      src={t.src}
+                      style={{ width: "100%", marginTop: 8 }}
+                    >
+                      Your browser can&apos;t play this audio.
+                    </audio>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         <section className="section-card">
           <div className="section-header">
