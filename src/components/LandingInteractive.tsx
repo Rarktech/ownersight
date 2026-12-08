@@ -88,7 +88,7 @@ export default function LandingInteractive({
 
   const youtubeId = process.env.NEXT_PUBLIC_YOUTUBE_VIDEO_ID || "";
   const displayPhone =
-    process.env.NEXT_PUBLIC_DISPLAY_PHONE || "";
+    process.env.NEXT_PUBLIC_DISPLAY_PHONE || "0906 792 9676";
   const businessAddress =
     process.env.NEXT_PUBLIC_BUSINESS_ADDRESS || "Nigeria";
 
@@ -893,10 +893,10 @@ export default function LandingInteractive({
           )}
           Email:{" "}
           <a
-            href="mailto:hello@ownersight.ng"
+            href="mailto:peterrichard013@gmail.com"
             style={{ textDecoration: "underline" }}
           >
-            hello@ownersight.ng
+            peterrichard013@gmail.com
           </a>
           <div className="footer-links">
             <a href="/privacy">Privacy Policy</a>
