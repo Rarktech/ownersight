@@ -110,7 +110,7 @@ export default function AuditFunnel() {
   const [stage2Error, setStage2Error] = useState("");
 
   const whatsappNumber =
-    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "2348000000000";
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "2349067929676";
   const paystackUrl = process.env.NEXT_PUBLIC_PAYSTACK_URL || "";
 
   const isQualified =

@@ -1,4 +1,4 @@
-const EMAIL = "hello@ownersight.ng";
+const EMAIL = "peterrichard013@gmail.com";
 const UPDATED = "8 December 2026";
 
 function Mail() {
