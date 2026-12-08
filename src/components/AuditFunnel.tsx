@@ -214,7 +214,7 @@ export default function AuditFunnel({
     } else {
       window.open(
         buildWhatsAppUrl(
-          "AUDIT: Hi Richard & team, I completed the 3-step form and I am ready to book my Leakage Audit (₦29,999)."
+          "AUDIT: Hi Rarktech team, I completed the 3-step form and I am ready to book my Leakage Audit (₦29,999)."
         ),
         "_blank"
       );
@@ -535,7 +535,7 @@ export default function AuditFunnel({
                   trackPixel("Contact", { stage: 3, seriousness });
                   window.open(
                     buildWhatsAppUrl(
-                      "AUDIT ENQUIRY: Hi Richard & team, I completed the 3-step assessment and have a quick question before booking:"
+                      "AUDIT ENQUIRY: Hi Rarktech team, I completed the 3-step assessment and have a quick question before booking:"
                     ),
                     "_blank"
                   );
@@ -544,7 +544,7 @@ export default function AuditFunnel({
                 <MessageCircle size={15} />
                 <span>
                   {seriousness === "low"
-                    ? "Still exploring? Ask Richard a question on WhatsApp"
+                    ? "Still exploring? Ask our team a question on WhatsApp"
                     : "Have a question? Confirm via WhatsApp first"}
                 </span>
               </button>
@@ -573,7 +573,7 @@ export default function AuditFunnel({
                   trackPixel("Contact", { stage: "starter" });
                   window.open(
                     buildWhatsAppUrl(
-                      "STARTER OPTIONS: Hi Richard & team, here are my business details. I'd like to hear about lighter options:"
+                      "STARTER OPTIONS: Hi Rarktech team, here are my business details. I'd like to hear about lighter options:"
                     ),
                     "_blank"
                   );

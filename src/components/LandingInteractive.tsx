@@ -126,7 +126,7 @@ export default function LandingInteractive({
                   <Check size={13} />
                 </span>
               </div>
-              <span className="nav-trust-text">Hands-on audits by Richard Eze &amp; team</span>
+              <span className="nav-trust-text">Hands-on audits by Rarktech Ltd</span>
             </div>
           </nav>
         </div>
@@ -201,7 +201,7 @@ export default function LandingInteractive({
                   </div>
                   <p>
                     Hear what someone we&apos;ve worked with said about working
-                    with Richard and the team. Press play on the video above to
+                    with Rarktech Ltd. Press play on the video above to
                     hear the voice note.
                   </p>
                 </div>
@@ -442,7 +442,7 @@ export default function LandingInteractive({
               </h2>
               <p>
                 Real WhatsApp voice notes from people who have worked with
-                Richard and the team. Press play.
+                the Rarktech Ltd team. Press play.
               </p>
             </div>
             <div className="bento-3">
@@ -850,7 +850,7 @@ export default function LandingInteractive({
         </section>
 
         <footer>
-          <strong>OwnerSight</strong> | Operated by Richard Eze &amp; Team
+          <strong>OwnerSight</strong> | Operated by Rarktech Ltd
           <br />
           <span>{businessAddress}</span>
           <br />
@@ -926,8 +926,8 @@ export default function LandingInteractive({
               {legalModal === "privacy" && (
                 <>
                   <p>
-                    <strong>OwnerSight</strong> (operated by Richard Eze and
-                    team, Nigeria) respects your privacy. This policy
+                    <strong>OwnerSight</strong> (operated by Rarktech Ltd,
+                    Nigeria) respects your privacy. This policy
                     explains how we handle information you submit on this page.
                   </p>
                   <p>
