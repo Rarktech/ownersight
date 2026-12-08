@@ -51,7 +51,7 @@ const INDUSTRY_CHECKS: Record<string, string[]> = {
     "Procurement price benchmarking across suppliers and anonymous tip line",
   ],
   "Multi-Business Group": [
-    "One unified 5-minute daily WhatsApp brief across all 2 to 5 businesses",
+    "Live phone dashboard and one daily WhatsApp summary across all your businesses",
     "Cross-branch margin tracking, procurement approvals, and price benchmarks",
     "Clear rules for each role, staff check-ins, and weekly sign-offs",
   ],

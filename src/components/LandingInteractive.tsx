@@ -125,9 +125,10 @@ export default function LandingInteractive({
             Stop being the system in your own business.
           </h1>
           <p className="hero-sub">
-            For business owners making ₦5 million or more a month. See and
-            manage your sales, stock, expenses and staff from your phone, with
-            one simple report on WhatsApp every evening.
+            For business owners making ₦5 million or more a month. Monitor your
+            whole business live from your phone, any time: track revenue,
+            stock, expenses and staff, plus a simple WhatsApp report every
+            evening.
           </p>
 
           <div className="hero-grid">
@@ -312,8 +313,8 @@ export default function LandingInteractive({
                   <span className="icon-check">
                     <Check size={12} strokeWidth={3} />
                   </span>{" "}
-                  One simple WhatsApp report every evening, so you can see and
-                  manage everything without being there
+                  Your own dashboard on your phone to monitor revenue, stock and
+                  staff live, any time, plus a WhatsApp report every evening
                 </li>
               </ul>
             </div>
@@ -452,12 +453,12 @@ export default function LandingInteractive({
               </p>
             </div>
             <div className="step-card glow-3">
-              <span className="step-tag">Step #3: You See</span>
-              <h3>Your Evening Report</h3>
+              <span className="step-tag">Step #3: You Monitor</span>
+              <h3>Your Business On Your Phone</h3>
               <p>
-                Every evening on WhatsApp: what was sold, what was spent, what
-                stock is left, what each staff member did, and what doesn&apos;t
-                add up.
+                Check revenue, stock and staff live from your phone, any time of
+                day. Every evening you also get a WhatsApp summary of what
+                doesn&apos;t add up.
               </p>
             </div>
           </div>
@@ -483,7 +484,8 @@ export default function LandingInteractive({
                 <span className="listen-pill-icon">
                   <Plane size={14} />
                 </span>
-                Travel, rest or open another branch, and still know your numbers
+                Travel, rest or open another branch, and still watch your
+                business live from your phone
               </div>
             </div>
           </div>
@@ -564,8 +566,8 @@ export default function LandingInteractive({
               <div className="day-item">
                 <span className="day-time">Closing</span>
                 <span>
-                  Sales match what entered the bank, and you get one simple
-                  WhatsApp report.
+                  Sales match what entered the bank. You checked it all on your
+                  phone during the day, and the evening report confirms it.
                 </span>
               </div>
             </div>
@@ -594,8 +596,8 @@ export default function LandingInteractive({
               </p>
               <ul className="tier-list">
                 <li>
-                  <Check size={16} strokeWidth={2.8} /> Every sale checked against
-                  what entered your official account
+                  <Check size={16} strokeWidth={2.8} /> Live dashboard on your
+                  phone: revenue, stock and staff at any time
                 </li>
                 <li>
                   <Check size={16} strokeWidth={2.8} /> Surprise stock counts
@@ -607,8 +609,8 @@ export default function LandingInteractive({
                   claims
                 </li>
                 <li>
-                  <Check size={16} strokeWidth={2.8} /> Daily staff check-ins and
-                  clear rules for every role
+                  <Check size={16} strokeWidth={2.8} /> Every sale checked against
+                  your account, plus staff check-ins and clear rules
                 </li>
                 <li>
                   <Check size={16} strokeWidth={2.8} /> Anonymous tip line for
@@ -780,7 +782,7 @@ export default function LandingInteractive({
             </h2>
             <p>
               Stop being the system. Let us build one for you, and start 2027
-              knowing your numbers every day.
+              with your whole business on your phone.
             </p>
           </div>
           <div className="centered-cta-wrap">
