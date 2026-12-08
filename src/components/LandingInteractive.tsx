@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { trackEvent } from "@/lib/track";
 import {
   User,
   Video,
@@ -22,8 +23,6 @@ import {
 } from "lucide-react";
 import AuditFunnel from "./AuditFunnel";
 
-type ModalType = "privacy" | "terms" | "refund" | null;
-
 // Audio testimonials: put each voice note in public/testimonials/
 // and add one entry per file. Only use real people describing what
 // actually happened when working with you.
@@ -33,6 +32,20 @@ const AUDIO_TESTIMONIALS: { src: string; name: string; context: string }[] = [
     name: "Someone we've worked with",
     context: "WhatsApp voice note",
   },
+];
+
+// On mobile the cards scroll sideways forever: repeat the list until it
+// is long enough, then double it so the animation can loop seamlessly.
+const MARQUEE_BASE = AUDIO_TESTIMONIALS.length
+  ? Array.from(
+      { length: Math.max(1, Math.ceil(4 / AUDIO_TESTIMONIALS.length)) },
+      () => AUDIO_TESTIMONIALS
+    ).flat()
+  : [];
+const MARQUEE_ITEMS = [
+  ...AUDIO_TESTIMONIALS,
+  ...MARQUEE_BASE.slice(AUDIO_TESTIMONIALS.length),
+  ...MARQUEE_BASE,
 ];
 
 const FAQS = [
@@ -68,7 +81,10 @@ export default function LandingInteractive({
   cutoffText: string;
 }) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [legalModal, setLegalModal] = useState<ModalType>(null);
+
+  useEffect(() => {
+    trackEvent("page_view");
+  }, []);
 
   const youtubeId = process.env.NEXT_PUBLIC_YOUTUBE_VIDEO_ID || "";
   const displayPhone =
@@ -208,7 +224,7 @@ export default function LandingInteractive({
               </div>
             </div>
 
-            <AuditFunnel onOpenLegal={(type) => setLegalModal(type)} />
+            <AuditFunnel />
           </div>
         </section>
 
@@ -418,7 +434,7 @@ export default function LandingInteractive({
           </div>
 
           <div className="centered-cta-wrap">
-            <a href="#audit-form-card" className="cta-btn">
+            <a href="#audit-form-card" className="cta-btn" onClick={() => trackEvent("cta_click")}>
               <span className="cta-btn-main">
                 Book My Audit
               </span>
@@ -445,28 +461,37 @@ export default function LandingInteractive({
                 the Rarktech Ltd team. Press play.
               </p>
             </div>
-            <div className="bento-3">
-              {AUDIO_TESTIMONIALS.map((t) => (
-                <div className="bento-card" key={t.src}>
-                  <h3>{t.name}</h3>
-                  <div className="bento-ui">
-                    <div className="ui-row">
-                      <span>{t.context}</span>
-                      <span className="badge-ok">
-                        <Check size={11} /> Real voice note
-                      </span>
+            <div className="testimonial-viewport">
+              <div className="testimonial-track">
+                {MARQUEE_ITEMS.map((t, i) => (
+                  <div
+                    className={`bento-card testimonial-card${
+                      i >= AUDIO_TESTIMONIALS.length ? " is-clone" : ""
+                    }`}
+                    key={`${t.src}-${i}`}
+                    aria-hidden={i >= AUDIO_TESTIMONIALS.length ? true : undefined}
+                  >
+                    <h3>{t.name}</h3>
+                    <div className="bento-ui">
+                      <div className="ui-row">
+                        <span>{t.context}</span>
+                        <span className="badge-ok">
+                          <Check size={11} /> Real voice note
+                        </span>
+                      </div>
+                      <audio
+                        controls
+                        preload="none"
+                        src={t.src}
+                        onPlay={() => trackEvent("testimonial_play", { meta: { src: t.src } })}
+                        style={{ width: "100%", marginTop: 8 }}
+                      >
+                        Your browser can&apos;t play this audio.
+                      </audio>
                     </div>
-                    <audio
-                      controls
-                      preload="none"
-                      src={t.src}
-                      style={{ width: "100%", marginTop: 8 }}
-                    >
-                      Your browser can&apos;t play this audio.
-                    </audio>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </section>
         )}
@@ -776,7 +801,7 @@ export default function LandingInteractive({
                   Backed by our Conditional Audit Refund Policy
                 </li>
               </ul>
-              <a href="#audit-form-card" className="cta-btn">
+              <a href="#audit-form-card" className="cta-btn" onClick={() => trackEvent("cta_click")}>
                 <span className="cta-btn-main">
                   Book My Audit (₦29,999)
                 </span>
@@ -835,7 +860,7 @@ export default function LandingInteractive({
             </p>
           </div>
           <div className="centered-cta-wrap">
-            <a href="#audit-form-card" className="cta-btn">
+            <a href="#audit-form-card" className="cta-btn" onClick={() => trackEvent("cta_click")}>
               <span className="cta-btn-main">
                 Book My Audit
               </span>
@@ -874,15 +899,9 @@ export default function LandingInteractive({
             hello@ownersight.ng
           </a>
           <div className="footer-links">
-            <button type="button" onClick={() => setLegalModal("privacy")}>
-              Privacy Policy
-            </button>
-            <button type="button" onClick={() => setLegalModal("terms")}>
-              Terms of Service
-            </button>
-            <button type="button" onClick={() => setLegalModal("refund")}>
-              Audit Refund Policy
-            </button>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/terms">Terms of Service</a>
+            <a href="/refund">Audit Refund Policy</a>
           </div>
           <p className="footer-disclaimer">
             Pricing Currency: Nigerian Naira (NGN). Research citations
@@ -897,119 +916,6 @@ export default function LandingInteractive({
         </footer>
       </div>
 
-      {legalModal && (
-        <div
-          className="modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setLegalModal(null);
-          }}
-        >
-          <div className="modal-box">
-            <div className="modal-head">
-              <h3 style={{ fontSize: 18 }}>
-                {legalModal === "privacy" && "Privacy Policy"}
-                {legalModal === "terms" && "Terms of Service"}
-                {legalModal === "refund" && "Audit Refund Policy"}
-              </h3>
-              <button
-                type="button"
-                className="modal-close"
-                onClick={() => setLegalModal(null)}
-                aria-label="Close"
-              >
-                <X size={16} />
-              </button>
-            </div>
-            <div className="modal-body">
-              {legalModal === "privacy" && (
-                <>
-                  <p>
-                    <strong>OwnerSight</strong> (operated by Rarktech Ltd,
-                    Nigeria) respects your privacy. This policy
-                    explains how we handle information you submit on this page.
-                  </p>
-                  <p>
-                    <strong>Information Collected:</strong> We collect the name,
-                    business name, city, WhatsApp phone number, sector, team
-                    scale, operational challenge, and timeline you voluntarily
-                    provide to evaluate fit and tailor your Leakage Audit.
-                  </p>
-                  <p>
-                    <strong>How We Use It:</strong> Your details are used solely
-                    to communicate with you on WhatsApp or email regarding your
-                    audit enquiry and service delivery. We do not sell, rent, or
-                    trade your personal or business data to third parties.
-                  </p>
-                  <p>
-                    <strong>Data Deletion:</strong> You may request deletion of
-                    your enquiry details at any time by emailing{" "}
-                    <a
-                      href="mailto:hello@ownersight.ng"
-                      style={{ textDecoration: "underline" }}
-                    >
-                      hello@ownersight.ng
-                    </a>
-                    .
-                  </p>
-                </>
-              )}
-              {legalModal === "terms" && (
-                <>
-                  <p>
-                    By booking an audit or engaging OwnerSight, you agree to
-                    provide accurate business records and operational
-                    information needed for assessment.
-                  </p>
-                  <p>
-                    <strong>Scope:</strong> The Leakage Audit covers an
-                    operational review of cash, transfer and POS reconciliation,
-                    discount controls, and inventory workflows, delivered with a
-                    written findings breakdown and sector control roadmap.
-                  </p>
-                  <p>
-                    <strong>Setup Credit:</strong> If you proceed to full Protect
-                    system setup within 14 days of audit delivery, 100% of your
-                    ₦29,999 audit fee is credited toward your setup fee.
-                  </p>
-                  <p>
-                    <strong>No Absolute Financial Guarantee:</strong> Software
-                    and operational controls reduce risk but depend on proper
-                    team adherence; OwnerSight does not guarantee zero loss or
-                    specific profit outcomes, and does not provide formal legal
-                    or tax advice.
-                  </p>
-                </>
-              )}
-              {legalModal === "refund" && (
-                <>
-                  <p>
-                    <strong>Eligibility:</strong> If you complete the full audit
-                    onboarding interview and provide the requested sales, bank
-                    or POS, and stock records, and our team fails to identify
-                    actionable operational gaps or leakage risks valued at least
-                    at the ₦29,999 audit fee, you may request a full refund
-                    within 7 days of receiving your audit report.
-                  </p>
-                  <p>
-                    <strong>How To Request:</strong> Email{" "}
-                    <a
-                      href="mailto:hello@ownersight.ng"
-                      style={{ textDecoration: "underline" }}
-                    >
-                      hello@ownersight.ng
-                    </a>{" "}
-                    or message our WhatsApp support line with your audit
-                    reference. Approved refunds are processed within 5 business
-                    days via bank transfer.
-                  </p>
-                </>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 }

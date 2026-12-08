@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackEvent, sessionId } from "@/lib/track";
 import {
   Search,
   BarChart3,
@@ -22,7 +23,6 @@ import {
   MessageCircle,
 } from "lucide-react";
 
-type ModalType = "privacy" | "terms" | "refund";
 
 const INDUSTRY_CHECKS: Record<string, string[]> = {
   "Retail / Supermarket": [
@@ -67,11 +67,7 @@ function trackPixel(eventName: string, payload: Record<string, unknown> = {}) {
   win.fbq?.("trackCustom", eventName, payload);
 }
 
-export default function AuditFunnel({
-  onOpenLegal,
-}: {
-  onOpenLegal: (type: ModalType) => void;
-}) {
+export default function AuditFunnel() {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [leadId, setLeadId] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -80,6 +76,13 @@ export default function AuditFunnel({
   const [biz, setBiz] = useState("");
   const [phone, setPhone] = useState("");
   const [stage1Error, setStage1Error] = useState("");
+  const [started, setStarted] = useState(false);
+
+  function markStarted() {
+    if (started) return;
+    setStarted(true);
+    trackEvent("form_start");
+  }
 
   const [industry, setIndustry] = useState("");
   const [scale, setScale] = useState("");
@@ -127,10 +130,12 @@ export default function AuditFunnel({
           utm_source: params.get("utm_source"),
           utm_medium: params.get("utm_medium"),
           utm_campaign: params.get("utm_campaign"),
+          session_id: sessionId(),
         }),
       });
       const json = await res.json();
       if (json.id) setLeadId(json.id);
+      trackEvent("step1_submit", { lead_id: json.id });
     } catch {
       // Proceed even if network hiccup
     } finally {
@@ -180,6 +185,11 @@ export default function AuditFunnel({
       setSubmitting(false);
     }
 
+    trackEvent("step2_submit", {
+      lead_id: leadId,
+      meta: { qualified: qualifiedNow },
+    });
+
     if (qualifiedNow) {
       trackPixel("CompleteRegistration", {
         industry,
@@ -201,6 +211,7 @@ export default function AuditFunnel({
 
   async function handlePayClick() {
     trackPixel("InitiateCheckout", { value: 29999, currency: "NGN" });
+    trackEvent("pay_click", { lead_id: leadId });
     if (leadId) {
       fetch("/api/leads", {
         method: "PATCH",
@@ -277,6 +288,7 @@ export default function AuditFunnel({
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
+                onFocus={markStarted}
                 placeholder="e.g. Chinedu Okafor"
               />
             </div>
@@ -319,13 +331,9 @@ export default function AuditFunnel({
           <p className="form-consent">
             We&apos;ll only use your number to contact you about your audit. By
             continuing, you agree to our{" "}
-            <button type="button" onClick={() => onOpenLegal("privacy")}>
-              Privacy Policy
-            </button>{" "}
+            <a href="/privacy">Privacy Policy</a>{" "}
             &amp;{" "}
-            <button type="button" onClick={() => onOpenLegal("terms")}>
-              Terms
-            </button>
+            <a href="/terms">Terms</a>
             .
           </p>
         </div>
@@ -533,6 +541,7 @@ export default function AuditFunnel({
                 className="secondary-btn"
                 onClick={() => {
                   trackPixel("Contact", { stage: 3, seriousness });
+                  trackEvent("whatsapp_click", { lead_id: leadId });
                   window.open(
                     buildWhatsAppUrl(
                       "AUDIT ENQUIRY: Hi Rarktech team, I completed the 3-step assessment and have a quick question before booking:"
@@ -571,6 +580,7 @@ export default function AuditFunnel({
                 className="cta-btn"
                 onClick={() => {
                   trackPixel("Contact", { stage: "starter" });
+                  trackEvent("starter_click", { lead_id: leadId });
                   window.open(
                     buildWhatsAppUrl(
                       "STARTER OPTIONS: Hi Rarktech team, here are my business details. I'd like to hear about lighter options:"
@@ -602,9 +612,7 @@ export default function AuditFunnel({
 
           <p className="form-consent">
             Proceeding opens your selected checkout or WhatsApp thread under our{" "}
-            <button type="button" onClick={() => onOpenLegal("terms")}>
-              Terms
-            </button>
+            <a href="/terms">Terms</a>
             .
           </p>
         </div>
