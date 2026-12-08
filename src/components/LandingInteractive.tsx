@@ -453,7 +453,7 @@ export default function LandingInteractive({
                     <div className="ui-row">
                       <span>{t.context}</span>
                       <span className="badge-ok">
-                        <Check size={11} /> Real client voice
+                        <Check size={11} /> Real voice note
                       </span>
                     </div>
                     <audio
