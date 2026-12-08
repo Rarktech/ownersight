@@ -51,9 +51,9 @@ const INDUSTRY_CHECKS: Record<string, string[]> = {
     "Procurement price benchmarking across suppliers and anonymous tip line",
   ],
   "Multi-Business Group": [
-    "One unified 5-minute daily WhatsApp brief across all 2 to 5 businesses",
+    "Live phone dashboard and one daily WhatsApp summary across all your businesses",
     "Cross-branch margin tracking, procurement approvals, and price benchmarks",
-    "2026 tax-threshold alerts (₦100m), SOP permissions, and weekly sign-offs",
+    "Clear rules for each role, staff check-ins, and weekly sign-offs",
   ],
 };
 
@@ -214,7 +214,7 @@ export default function AuditFunnel({
     } else {
       window.open(
         buildWhatsAppUrl(
-          "AUDIT BOOKING (₦29,999): Hi Richard & team, I completed the 3-step assessment and I am ready to book my December Leakage Audit."
+          "AUDIT: Hi Richard & team, I completed the 3-step form and I am ready to book my Leakage Audit (₦29,999)."
         ),
         "_blank"
       );
@@ -226,7 +226,7 @@ export default function AuditFunnel({
 
   return (
     <div className="offer-card" id="audit-form-card">
-      <div className="offer-kicker">The December Leakage Audit</div>
+      <div className="offer-kicker">The Leakage Audit</div>
       <div className="upfront-price-pill">
         Audit Fee: ₦29,999 (NGN) • 100% Credited To Setup
       </div>
@@ -248,26 +248,25 @@ export default function AuditFunnel({
               <span className="mini-icon-box">
                 <Search size={15} />
               </span>
-              Scheme Audit
+              Leak Check
             </div>
             <div className="mini-deliverable">
               <span className="mini-icon-box">
                 <BarChart3 size={15} />
               </span>
-              Margin Check
+              Staff Check
             </div>
             <div className="mini-deliverable">
               <span className="mini-icon-box">
                 <FileCheck2 size={15} />
               </span>
-              Control Playbook
+              Your Plan
             </div>
           </div>
 
-          <h3 className="stage-title">Diagnose Your Gaps &amp; Check Availability</h3>
+          <h3 className="stage-title">Book Your Audit</h3>
           <p className="stage-sub">
-            Enter your details to pinpoint your sector risks and check December
-            cohort availability.
+            Tell us a little about your business. It takes less than a minute.
           </p>
 
           <div className="field-group">
@@ -310,7 +309,7 @@ export default function AuditFunnel({
               disabled={submitting}
             >
               <span className="cta-btn-main">
-                {submitting ? "Saving..." : "Next: Select Sector & Bottlenecks"}{" "}
+                {submitting ? "Saving..." : "Next: Tell Us Your Biggest Headache"}{" "}
                 <ArrowRight size={16} />
               </span>
               <span className="cta-btn-sub">Takes 20 seconds • Step 1 of 3</span>
@@ -318,7 +317,8 @@ export default function AuditFunnel({
           </div>
 
           <p className="form-consent">
-            By continuing, you agree to our{" "}
+            We&apos;ll only use your number to contact you about your audit. By
+            continuing, you agree to our{" "}
             <button type="button" onClick={() => onOpenLegal("privacy")}>
               Privacy Policy
             </button>{" "}
@@ -333,9 +333,9 @@ export default function AuditFunnel({
 
       {step === 2 && (
         <div className="funnel-stage">
-          <h3 className="stage-title">Pinpoint Your Risks &amp; Priority</h3>
+          <h3 className="stage-title">Your Business &amp; Biggest Headache</h3>
           <p className="stage-sub">
-            Select your sector profile so we load the right audit playbook.
+            Pick what fits your business so we know where to look first.
           </p>
 
           <span className="tile-section-label">1. Sector</span>
@@ -362,7 +362,7 @@ export default function AuditFunnel({
             ))}
           </div>
 
-          <span className="tile-section-label">2. Operational scale &amp; outlets</span>
+          <span className="tile-section-label">2. How many staff and branches?</span>
           <div className="tile-grid-3">
             {[
               { val: "1 to 4 Staff (Starter)", main: "1 to 4 Staff", sub: "Starter", q: false },
@@ -402,14 +402,14 @@ export default function AuditFunnel({
           </div>
 
           <span className="tile-section-label">
-            3. Top operational challenge right now?
+            3. What worries you most right now?
           </span>
           <div className="tile-grid-2">
             {[
-              { val: "POS down & transfer diversion", label: "Transfer diversion", Icon: CreditCard },
-              { val: "Unbanked cash & stock walking out", label: "Cash or stock gaps", Icon: Boxes },
-              { val: "Revenue up, profit shrinking", label: "Shrinking margins", Icon: TrendingDown },
-              { val: "Overseeing outlets from afar", label: "Remote oversight", Icon: Globe },
+              { val: "Money not reaching my account", label: "Missing money", Icon: CreditCard },
+              { val: "Stock going missing", label: "Missing stock", Icon: Boxes },
+              { val: "Staff need me for everything", label: "Staff issues", Icon: TrendingDown },
+              { val: "Can't leave the business", label: "Always needed", Icon: Globe },
             ].map(({ val, label, Icon }) => (
               <button
                 key={val}
@@ -426,11 +426,11 @@ export default function AuditFunnel({
           </div>
 
           <span className="tile-section-label">
-            4. How soon do you want controls in place?
+            4. How soon do you want this fixed?
           </span>
           <div className="tile-grid-3">
             {[
-              { val: "Immediately (This December)", label: "This Dec (Urgent)", tier: "high" },
+              { val: "Immediately (This week)", label: "This Week", tier: "high" },
               { val: "Within 30 days", label: "Next 30 Days", tier: "medium" },
               { val: "Just exploring options", label: "Just Exploring", tier: "low" },
             ].map((item) => (
@@ -463,7 +463,7 @@ export default function AuditFunnel({
               style={{ flex: 1 }}
             >
               <span className="cta-btn-main">
-                {submitting ? "Generating..." : "Reveal My Audit Playbook"}{" "}
+                {submitting ? "Generating..." : "See My Audit Plan"}{" "}
                 <ArrowRight size={16} />
               </span>
             </button>
@@ -478,7 +478,7 @@ export default function AuditFunnel({
               <h3 className="stage-title">
                 {seriousness === "low"
                   ? "Your Audit Summary & Options"
-                  : "Your Sector Audit Playbook"}
+                  : "Your Audit Plan"}
               </h3>
               <p className="stage-sub">
                 Prepared for {biz} ({scale} • {branches})
@@ -486,7 +486,7 @@ export default function AuditFunnel({
 
               <div className="audit-preview-box">
                 <div className="audit-preview-head">
-                  <span>{industry} Playbook</span>
+                  <span>{industry} Audit</span>
                   <span>Step 3 of 3</span>
                 </div>
                 <div className="audit-priority-pill">
@@ -508,7 +508,7 @@ export default function AuditFunnel({
               <div className="fee-summary-bar">
                 <div>
                   <div style={{ fontWeight: 700, color: "var(--ink)" }}>
-                    December Audit Fee
+                    Audit Fee
                   </div>
                   <div style={{ fontSize: 11, color: "var(--ink-muted)" }}>
                     100% credited to setup if you proceed
@@ -519,12 +519,12 @@ export default function AuditFunnel({
 
               <button type="button" className="cta-btn" onClick={handlePayClick}>
                 <span className="cta-btn-main">
-                  Proceed To Book &amp; Pay (₦29,999) <ArrowRight size={16} />
+                  Book My Audit (₦29,999) <ArrowRight size={16} />
                 </span>
                 <span className="cta-btn-sub">
                   {seriousness === "low"
                     ? "Book now when ready, or ask questions on WhatsApp below"
-                    : "Priority December slot + WhatsApp onboarding"}
+                    : "Priority slot this week + WhatsApp onboarding"}
                 </span>
               </button>
 
@@ -557,12 +557,12 @@ export default function AuditFunnel({
               </p>
 
               <div className="starter-route-box">
-                <h4>Built For Multi-Shift &amp; Multi-Branch Operations</h4>
+                <h4>Built For Busy Businesses With Staff</h4>
                 <p>
-                  Our hands-on December Leakage Audit (6 spots) is designed
-                  primarily for busy multi-staff or multi-branch operators. For
-                  smaller single-location teams, chat with us on WhatsApp to
-                  confirm fit or join our January starter cohort.
+                  Our hands-on Leakage Audit is designed mainly for businesses
+                  with 5 or more staff or more than one branch. For smaller
+                  teams, chat with us on WhatsApp to see if it fits, or ask
+                  about our starter options.
                 </p>
               </div>
 
@@ -573,7 +573,7 @@ export default function AuditFunnel({
                   trackPixel("Contact", { stage: "starter" });
                   window.open(
                     buildWhatsAppUrl(
-                      "STARTER WAITLIST: Hi Richard & team, here are my business details for lighter options or the January starter cohort:"
+                      "STARTER OPTIONS: Hi Richard & team, here are my business details. I'd like to hear about lighter options:"
                     ),
                     "_blank"
                   );
@@ -583,7 +583,7 @@ export default function AuditFunnel({
                   Chat With Our Team On WhatsApp <MessageCircle size={16} />
                 </span>
                 <span className="cta-btn-sub">
-                  Confirm fit or request January starter options
+                  Confirm fit or ask about starter options
                 </span>
               </button>
             </div>
