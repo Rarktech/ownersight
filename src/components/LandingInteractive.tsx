@@ -34,11 +34,11 @@ const AUDIO_TESTIMONIALS: { src: string; name: string; context: string }[] = [
   },
 ];
 
-// On mobile the cards scroll sideways forever: repeat the list until it
+// The cards scroll sideways forever: repeat the list until it
 // is long enough, then double it so the animation can loop seamlessly.
 const MARQUEE_BASE = AUDIO_TESTIMONIALS.length
   ? Array.from(
-      { length: Math.max(1, Math.ceil(4 / AUDIO_TESTIMONIALS.length)) },
+      { length: Math.max(1, Math.ceil(6 / AUDIO_TESTIMONIALS.length)) },
       () => AUDIO_TESTIMONIALS
     ).flat()
   : [];
