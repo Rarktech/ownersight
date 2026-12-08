@@ -217,10 +217,6 @@ export default function DemoDashboard() {
 
   return (
     <div className="container admin demo">
-      <div className="demo-banner">
-        <Eye size={14} /> Demo dashboard with sample data. No real business, staff or customer is shown.
-      </div>
-
       <div className="nav-wrap">
         <nav className="nav-bar" aria-label="Dashboard navigation">
           <a href="/" className="brand">
