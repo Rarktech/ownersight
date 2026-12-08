@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { trackEvent } from "@/lib/track";
 import {
-  User,
   Video,
   BookOpen,
   Building2,
@@ -23,28 +22,24 @@ import {
 } from "lucide-react";
 import AuditFunnel from "./AuditFunnel";
 
-// Audio testimonials: put each voice note in public/testimonials/
-// and add one entry per file. Only use real people describing what
-// actually happened when working with you.
-const AUDIO_TESTIMONIALS: { src: string; name: string; context: string }[] = [
-  {
-    src: "/testimonials/voice-note-1.mp3",
-    name: "Someone we've worked with",
-    context: "WhatsApp voice note",
-  },
+// Screenshot testimonials: put each WhatsApp screenshot in
+// public/testimonials/ and add one entry per image. Only use real
+// chats, with the client's permission, and blur their phone number.
+const TESTIMONIALS: { src: string; caption: string }[] = [
+  { src: "/testimonials/review-1.jpg", caption: "WhatsApp review" },
 ];
 
 // The cards scroll sideways forever: repeat the list until it
 // is long enough, then double it so the animation can loop seamlessly.
-const MARQUEE_BASE = AUDIO_TESTIMONIALS.length
+const MARQUEE_BASE = TESTIMONIALS.length
   ? Array.from(
-      { length: Math.max(1, Math.ceil(6 / AUDIO_TESTIMONIALS.length)) },
-      () => AUDIO_TESTIMONIALS
+      { length: Math.max(1, Math.ceil(6 / TESTIMONIALS.length)) },
+      () => TESTIMONIALS
     ).flat()
   : [];
 const MARQUEE_ITEMS = [
-  ...AUDIO_TESTIMONIALS,
-  ...MARQUEE_BASE.slice(AUDIO_TESTIMONIALS.length),
+  ...TESTIMONIALS,
+  ...MARQUEE_BASE.slice(TESTIMONIALS.length),
   ...MARQUEE_BASE,
 ];
 
@@ -81,6 +76,7 @@ export default function LandingInteractive({
   cutoffText: string;
 }) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [zoom, setZoom] = useState<string | null>(null);
 
   useEffect(() => {
     trackEvent("page_view");
@@ -126,18 +122,6 @@ export default function LandingInteractive({
 
             <div className="nav-avatars-group">
               <div className="avatar-stack" aria-hidden="true">
-                <span className="avatar-circle c1">
-                  <User size={13} />
-                </span>
-                <span className="avatar-circle c2">
-                  <User size={13} />
-                </span>
-                <span className="avatar-circle c3">
-                  <User size={13} />
-                </span>
-                <span className="avatar-circle c4">
-                  <User size={13} />
-                </span>
                 <span className="avatar-circle badge-blue">
                   <Check size={13} />
                 </span>
@@ -203,8 +187,8 @@ export default function LandingInteractive({
 
               <div className="proof-card">
                 <div className="proof-stat-box">
-                  <span>10s</span>
-                  <small>Voice note</small>
+                  <span>100%</span>
+                  <small>Real chats</small>
                 </div>
                 <div>
                   <div className="proof-meta">
@@ -216,9 +200,8 @@ export default function LandingInteractive({
                     </span>
                   </div>
                   <p>
-                    Hear what someone we&apos;ve worked with said about working
-                    with Rarktech Ltd. Press play on the video above to
-                    hear the voice note.
+                    See real WhatsApp messages from people who have worked with
+                    Rarktech Ltd, further down this page.
                   </p>
                 </div>
               </div>
@@ -449,7 +432,7 @@ export default function LandingInteractive({
           </div>
         </section>
 
-        {AUDIO_TESTIMONIALS.length > 0 && (
+        {TESTIMONIALS.length > 0 && (
           <section className="section-card">
             <div className="section-header">
               <h2>
@@ -457,8 +440,8 @@ export default function LandingInteractive({
                 <span className="blue-mark">Hear it from them.</span>
               </h2>
               <p>
-                Real WhatsApp voice notes from people who have worked with
-                the Rarktech Ltd team. Press play.
+                Real WhatsApp messages from people who have worked with the
+                Rarktech Ltd team. Tap any screenshot to see it in full.
               </p>
             </div>
             <div className="testimonial-viewport">
@@ -466,28 +449,26 @@ export default function LandingInteractive({
                 {MARQUEE_ITEMS.map((t, i) => (
                   <div
                     className={`bento-card testimonial-card${
-                      i >= AUDIO_TESTIMONIALS.length ? " is-clone" : ""
+                      i >= TESTIMONIALS.length ? " is-clone" : ""
                     }`}
                     key={`${t.src}-${i}`}
-                    aria-hidden={i >= AUDIO_TESTIMONIALS.length ? true : undefined}
+                    aria-hidden={i >= TESTIMONIALS.length ? true : undefined}
                   >
-                    <h3>{t.name}</h3>
-                    <div className="bento-ui">
-                      <div className="ui-row">
-                        <span>{t.context}</span>
-                        <span className="badge-ok">
-                          <Check size={11} /> Real voice note
-                        </span>
-                      </div>
-                      <audio
-                        controls
-                        preload="none"
-                        src={t.src}
-                        onPlay={() => trackEvent("testimonial_play", { meta: { src: t.src } })}
-                        style={{ width: "100%", marginTop: 8 }}
-                      >
-                        Your browser can&apos;t play this audio.
-                      </audio>
+                    <button
+                      type="button"
+                      className="testimonial-shot"
+                      onClick={() => setZoom(t.src)}
+                      aria-label={`View ${t.caption} in full`}
+                      tabIndex={i >= TESTIMONIALS.length ? -1 : 0}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={t.src} alt={t.caption} loading="lazy" />
+                    </button>
+                    <div className="ui-row testimonial-caption">
+                      <span>{t.caption}</span>
+                      <span className="badge-ok">
+                        <Check size={11} /> Real chat
+                      </span>
                     </div>
                   </div>
                 ))}
@@ -916,6 +897,28 @@ export default function LandingInteractive({
         </footer>
       </div>
 
+      {zoom && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Testimonial screenshot"
+          onClick={() => setZoom(null)}
+        >
+          <div className="testimonial-zoom">
+            <button
+              type="button"
+              className="modal-close"
+              onClick={() => setZoom(null)}
+              aria-label="Close"
+            >
+              <X size={16} />
+            </button>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={zoom} alt="WhatsApp testimonial" />
+          </div>
+        </div>
+      )}
     </>
   );
 }
