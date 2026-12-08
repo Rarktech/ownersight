@@ -244,7 +244,7 @@ export default function DemoDashboard() {
       <section className="admin-head">
         <div>
           <h1>Good evening, Boss</h1>
-          <p className="demo-sub"><Store size={14} /> Sample Supermarket · Today, 7:45 PM</p>
+          <p className="demo-sub"><Store size={14} /> Your Business · Today, 7:45 PM</p>
         </div>
         <select value={branch} onChange={(e) => setBranch(e.target.value as BranchKey)} aria-label="Choose branch">
           {BRANCHES.map((b) => <option key={b.key} value={b.key}>{b.label}</option>)}
