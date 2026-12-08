@@ -16,8 +16,8 @@ import {
   Building2,
   CreditCard,
   Boxes,
-  TrendingDown,
-  Globe,
+  Users,
+  Clock,
   Target,
   CheckCircle2,
   MessageCircle,
@@ -26,35 +26,51 @@ import {
 
 const INDUSTRY_CHECKS: Record<string, string[]> = {
   "Retail / Supermarket": [
-    "Official account and POS whitelisting with daily auto-reconciliation",
-    "Customer-facing receipts reading 'Pay only to official business account'",
-    "App-triggered surprise stock counts with photo evidence and shift logs",
+    "Check every sale against what actually entered your account",
+    "Stop \"POS is down, pay into this account\" with a pay-official-account-only rule",
+    "Surprise stock counts with photo proof, under each staff member's name",
   ],
   "Filling Station / Energy": [
-    "Photo-verified opening and closing pump meter readings",
-    "Litres sold vs. tank dips vs. daily cash banking checks",
-    "Expected vs. actual lodgement tracking and short-remittance alerts",
+    "Opening and closing pump readings with photo proof",
+    "Litres sold vs. tank level vs. money banked, every day",
+    "Alerts when the money banked is less than it should be",
   ],
   "Hotel / Restaurant / Lounge": [
-    "Rooms sold vs. occupancy vs. revenue and kitchen ingredient tracking",
-    "Checks for side-stocking, diesel/utility anomalies, and complimentary tabs",
-    "Official account whitelisting and anonymous tip line for staff or guests",
+    "Rooms and tables sold vs. money received, plus kitchen stock tracking",
+    "Catch side-selling, diesel waste and unapproved free drinks or rooms",
+    "Pay-official-account-only rule and an anonymous tip line for staff and guests",
   ],
   "Pharmacy / Clinic": [
-    "Dispensary vs. front-counter stock logs and surprise photo counts",
-    "HMO, POS, and transfer settlement matching against official accounts",
-    "Individual staff logins, shift handovers, and margin-per-product visibility",
+    "Store vs. counter stock records and surprise photo counts",
+    "HMO, POS and transfer payments matched against your official account",
+    "Each staff member's sales and shift handovers recorded under their name",
   ],
   "Agro / Farm / Logistics": [
-    "Farm stock logs (birds, feed, eggs) or trip logs vs. fuel spend",
-    "Delivery photo and GPS confirmation with cash-on-delivery matching",
-    "Procurement price benchmarking across suppliers and anonymous tip line",
+    "Farm stock records (birds, feed, eggs) or trip records vs. fuel spent",
+    "Delivery photos and location confirmation, matched to cash collected",
+    "Supplier price checks and an anonymous tip line",
   ],
   "Multi-Business Group": [
-    "Live phone dashboard and one daily WhatsApp summary across all your businesses",
-    "Cross-branch margin tracking, procurement approvals, and price benchmarks",
-    "Clear rules for each role, staff check-ins, and weekly sign-offs",
+    "All your businesses on one phone dashboard, with one WhatsApp summary each evening",
+    "Profit per branch, and approval before big purchases",
+    "Clear rules for each role, staff check-ins and weekly sign-offs",
   ],
+};
+
+const ALWAYS_INCLUDED =
+  "Your whole business on your phone: revenue, stock and staff, live, any time";
+
+const CHALLENGE_LABEL: Record<string, string> = {
+  "Money not reaching my account": "missing money",
+  "Stock going missing": "missing stock",
+  "Staff need me for everything": "staff who need you for everything",
+  "Can't leave the business": "never being able to leave",
+};
+
+const URGENCY_LABEL: Record<string, string> = {
+  "Immediately (This week)": "this week",
+  "Within 30 days": "within 30 days",
+  "Just exploring options": "when you're ready",
 };
 
 function trackPixel(eventName: string, payload: Record<string, unknown> = {}) {
@@ -104,8 +120,8 @@ export default function AuditFunnel() {
 
   const stepMeta = {
     1: { label: "Step 1 of 3: Your Details", pct: "33%" },
-    2: { label: "Step 2 of 3: Sector & Risks", pct: "66%" },
-    3: { label: "Step 3 of 3: Your Audit Playbook", pct: "100%" },
+    2: { label: "Step 2 of 3: Your Business", pct: "66%" },
+    3: { label: "Step 3 of 3: Your Audit Plan", pct: "100%" },
   }[step];
 
   async function handleStage1Next() {
@@ -149,7 +165,7 @@ export default function AuditFunnel() {
   async function handleStage2Next() {
     if (!industry || !scale || !branches || !problem || !urgency) {
       setStage2Error(
-        "Please complete all 4 selections above to generate your audit playbook."
+        "Please answer all 4 questions above to see your audit plan."
       );
       return;
     }
@@ -324,7 +340,7 @@ export default function AuditFunnel() {
                 {submitting ? "Saving..." : "Next: Tell Us Your Biggest Headache"}{" "}
                 <ArrowRight size={16} />
               </span>
-              <span className="cta-btn-sub">Takes 20 seconds • Step 1 of 3</span>
+              <span className="cta-btn-sub">Takes 20 seconds • No payment yet</span>
             </button>
           </div>
 
@@ -373,9 +389,9 @@ export default function AuditFunnel() {
           <span className="tile-section-label">2. How many staff and branches?</span>
           <div className="tile-grid-3">
             {[
-              { val: "1 to 4 Staff (Starter)", main: "1 to 4 Staff", sub: "Starter", q: false },
-              { val: "5 to 15 Staff (High-Volume)", main: "5 to 15 Staff", sub: "High-Volume", q: true },
-              { val: "15+ Staff (Multi-Shift)", main: "15+ Staff", sub: "Multi-Shift", q: true },
+              { val: "1 to 4 Staff (Starter)", main: "1 to 4 Staff", sub: "Small team", q: false },
+              { val: "5 to 15 Staff (High-Volume)", main: "5 to 15 Staff", sub: "Growing", q: true },
+              { val: "15+ Staff (Multi-Shift)", main: "15+ Staff", sub: "Large team", q: true },
             ].map((item) => (
               <button
                 key={item.val}
@@ -416,8 +432,8 @@ export default function AuditFunnel() {
             {[
               { val: "Money not reaching my account", label: "Missing money", Icon: CreditCard },
               { val: "Stock going missing", label: "Missing stock", Icon: Boxes },
-              { val: "Staff need me for everything", label: "Staff issues", Icon: TrendingDown },
-              { val: "Can't leave the business", label: "Always needed", Icon: Globe },
+              { val: "Staff need me for everything", label: "Staff issues", Icon: Users },
+              { val: "Can't leave the business", label: "Always needed", Icon: Clock },
             ].map(({ val, label, Icon }) => (
               <button
                 key={val}
@@ -489,7 +505,7 @@ export default function AuditFunnel() {
                   : "Your Audit Plan"}
               </h3>
               <p className="stage-sub">
-                Prepared for {biz} ({scale} • {branches})
+                For {biz}. Here&apos;s what your audit will focus on.
               </p>
 
               <div className="audit-preview-box">
@@ -500,11 +516,11 @@ export default function AuditFunnel() {
                 <div className="audit-priority-pill">
                   <Target size={13} />
                   <span>
-                    Top Priority: {problem} • {urgency}
+                    First fix: {CHALLENGE_LABEL[problem] || problem}, {URGENCY_LABEL[urgency] || urgency}
                   </span>
                 </div>
                 <ul className="audit-focus-list">
-                  {checklist.map((item) => (
+                  {[...checklist, ALWAYS_INCLUDED].map((item) => (
                     <li key={item}>
                       <CheckCircle2 size={15} />
                       <span>{item}</span>
@@ -636,7 +652,9 @@ export default function AuditFunnel() {
         </div>
       </div>
       <div className="payment-strip">
-        WhatsApp Onboarding • Bank Transfer • Paystack
+        {paystackUrl.trim()
+          ? "Pay by card or bank transfer • WhatsApp onboarding"
+          : "Book on WhatsApp • Pay by bank transfer"}
       </div>
     </div>
   );
