@@ -11,6 +11,7 @@ export async function POST(request: Request) {
       utm_source,
       utm_medium,
       utm_campaign,
+      session_id,
     } = body;
 
     if (!full_name || !business_name || !whatsapp_number) {
@@ -35,6 +36,7 @@ export async function POST(request: Request) {
           utm_source: utm_source || null,
           utm_medium: utm_medium || null,
           utm_campaign: utm_campaign || null,
+          session_id: typeof session_id === "string" ? session_id.slice(0, 64) : null,
           status: "stage1_captured",
         },
       ])
