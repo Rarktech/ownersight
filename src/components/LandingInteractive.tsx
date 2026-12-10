@@ -391,8 +391,8 @@ export default function LandingInteractive({
                     lineHeight: 1.4,
                   }}
                 >
-                  Moniepoint 2025: 1 in 4 informal businesses keep no records,
-                  and 80% faced rising costs while fewer than half grew profit.
+                  Moniepoint 2025: 79% of businesses saw costs rise, and while
+                  65% grew revenue, only 47% grew profit.
                 </div>
               </div>
             </div>
@@ -891,8 +891,16 @@ export default function LandingInteractive({
             <a href="/refund">Audit Refund Policy</a>
           </div>
           <p className="footer-disclaimer">
-            Pricing Currency: Nigerian Naira (NGN). Research citations
-            (Moniepoint Informal Economy Report 2025) reflect third-party studies.
+            Pricing Currency: Nigerian Naira (NGN). Research citations (
+            <a
+              href="https://informalreport.moniepoint.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ textDecoration: "underline" }}
+            >
+              Moniepoint Informal Economy Report 2025
+            </a>
+            ) reflect third-party studies.
             Results vary by business, and we do not guarantee specific savings or
             profit. OwnerSight provides operational
             record-keeping and oversight workflows, not formal legal, audit, or
