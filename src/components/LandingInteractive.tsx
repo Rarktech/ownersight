@@ -839,7 +839,7 @@ export default function LandingInteractive({
         <section className="section-card" style={{ textAlign: "center" }}>
           <div className="section-header" style={{ marginBottom: 24 }}>
             <h2>
-              Get your time back. Get your money back.
+              Get your time back. Get control back.
             </h2>
             <p>
               Stop being the system. Let us build one for you, and start 2027
