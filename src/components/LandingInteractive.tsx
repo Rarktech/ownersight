@@ -26,7 +26,13 @@ import AuditFunnel from "./AuditFunnel";
 // public/testimonials/ and add one entry per image. Only use real
 // chats, with the client's permission, and blur their phone number.
 const TESTIMONIALS: { src: string; caption: string }[] = [
-  { src: "/testimonials/review-1.jpg", caption: "WhatsApp review" },
+  { src: "/testimonials/review-1.png", caption: "WhatsApp review" },
+  { src: "/testimonials/review-2.png", caption: "WhatsApp review" },
+  { src: "/testimonials/review-3.png", caption: "WhatsApp review" },
+  { src: "/testimonials/review-4.png", caption: "WhatsApp review" },
+  { src: "/testimonials/review-5.png", caption: "WhatsApp review" },
+  { src: "/testimonials/review-6.png", caption: "WhatsApp review" },
+  { src: "/testimonials/review-7.png", caption: "WhatsApp review" },
 ];
 
 // The cards scroll sideways forever: repeat the list until it
