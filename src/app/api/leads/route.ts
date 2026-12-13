@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
+import { sendTikTokServerEvent } from "@/lib/tiktokEvents";
 
 export async function POST(request: Request) {
   try {
@@ -12,6 +13,8 @@ export async function POST(request: Request) {
       utm_medium,
       utm_campaign,
       session_id,
+      event_id,
+      page_url,
     } = body;
 
     if (!full_name || !business_name || !whatsapp_number) {
@@ -47,6 +50,20 @@ export async function POST(request: Request) {
       console.error("Supabase Stage 1 insert error:", error.message);
       return NextResponse.json({ id: null, saved: false });
     }
+
+    const ip =
+      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      request.headers.get("x-real-ip");
+    const userAgent = request.headers.get("user-agent");
+
+    await sendTikTokServerEvent({
+      event: "SubmitForm",
+      eventId: typeof event_id === "string" ? event_id : undefined,
+      phone: String(whatsapp_number),
+      url: typeof page_url === "string" ? page_url : undefined,
+      ip,
+      userAgent,
+    });
 
     return NextResponse.json({ id: data.id, saved: true });
   } catch (err) {
