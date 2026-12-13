@@ -73,13 +73,23 @@ const URGENCY_LABEL: Record<string, string> = {
   "Just exploring options": "when you're ready",
 };
 
-function trackPixel(eventName: string, payload: Record<string, unknown> = {}) {
+function trackPixel(
+  eventName: string,
+  payload: Record<string, unknown> = {},
+  options?: { event_id?: string }
+) {
   if (typeof window === "undefined") return;
   const win = window as unknown as {
-    ttq?: { track: (e: string, p: Record<string, unknown>) => void };
+    ttq?: {
+      track: (
+        e: string,
+        p: Record<string, unknown>,
+        o?: { event_id?: string }
+      ) => void;
+    };
     fbq?: (t: string, e: string, p: Record<string, unknown>) => void;
   };
-  win.ttq?.track(eventName, payload);
+  win.ttq?.track(eventName, payload, options);
   win.fbq?.("trackCustom", eventName, payload);
 }
 
@@ -135,6 +145,11 @@ export default function AuditFunnel() {
     setSubmitting(true);
 
     const params = new URLSearchParams(window.location.search);
+    const eventId =
+      typeof crypto !== "undefined" && crypto.randomUUID
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
     try {
       const res = await fetch("/api/leads", {
         method: "POST",
@@ -147,6 +162,8 @@ export default function AuditFunnel() {
           utm_medium: params.get("utm_medium"),
           utm_campaign: params.get("utm_campaign"),
           session_id: sessionId(),
+          event_id: eventId,
+          page_url: window.location.href,
         }),
       });
       const json = await res.json();
@@ -158,7 +175,7 @@ export default function AuditFunnel() {
       setSubmitting(false);
     }
 
-    trackPixel("SubmitForm", { step: 1 });
+    trackPixel("SubmitForm", { step: 1 }, { event_id: eventId });
     setStep(2);
   }
 
